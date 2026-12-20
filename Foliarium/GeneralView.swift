@@ -19,6 +19,10 @@ struct GeneralView: View {
                     }
             }
 
+            #if !APPSTORE
+            if Updater.isAvailable { UpdatesSection(updater: .shared) }
+            #endif
+
             // Where, when and what are set for each rule in the Rules tab; this is a summary with a way there.
             Section {
                 overviewRow
@@ -79,10 +83,6 @@ struct GeneralView: View {
             } header: {
                 Text("Run")
             }
-
-            #if !APPSTORE
-            if Updater.isAvailable { UpdatesSection(updater: .shared) }
-            #endif
         }
         .formStyle(.grouped)
         .onAppear { openAtLogin = LoginItem.isEnabled }
